@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Memory Manager"
+  short_description: "Install automatic repository project memory"
+  default_prompt: "Use $project-memory-manager to initialize this repository once, install its persistent AGENTS.md bootstrap, and maintain project memory from verified work."
