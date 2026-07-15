@@ -1,50 +1,110 @@
 ---
 name: project-memory-manager
-description: Initialize and manage durable, repository-local memory and experiment evidence for long-running software and research projects. Use for one-time project-memory initialization, installing or refreshing a persistent repository-root AGENTS.md bootstrap, enabling automatic context recovery and in-session memory maintenance after meaningful verified work, recovering active milestones/workstreams after compaction or a new session, generating an exact handoff breakpoint, recording confirmed decisions, managing reproducible experiment-result directories, auditing documentation against code/Git/tests/artifacts, and compacting stale memory. Trigger for requests such as “初始化项目记忆”, “启用自动项目记忆”, “为仓库安装项目记忆协议”, “setup automatic project memory”, “initialize and enable project memory”, “更新本次任务的项目记忆”, “生成交接断点”, “拆分长期 milestone”, and “检查项目文档是否过时”. This protocol runs through Codex reading AGENTS.md during repository work; it is not a background or asynchronous process.
+description: Initialize or refresh a lightweight, repository-local project memory system. Use when Codex needs to set up project memory, install durable AGENTS.md instructions, organize project objectives into milestones and detailed workstream records, add flexible experiment-result storage, or non-destructively adapt an existing repository memory layout.
 ---
 
 # Project Memory Manager
 
-Maintain small, evidence-backed operational memory inside a repository. Store only reusable protocol in this Skill; never store a specific project's state here.
+Install a small project-memory structure and durable repository instructions. Treat this Skill as an initializer and repair tool, not as a service that must be invoked during every later task.
 
-## Use four distinct layers
+## Installed model
 
-```text
-Skill                         = complete reusable protocol and templates
-root AGENTS.md managed block  = short startup and automatic maintenance pointer
-docs/project-memory/          = concrete current project state
-experiment_results/<id>/      = experiment facts, evidence, and artifacts
-```
-
-Codex applies the managed `AGENTS.md` instructions while working in the repository. This provides automatic context recovery and maintenance checks in later sessions without requiring the user to invoke the Skill every time. Do not describe this as a daemon, background process, scheduled job, or asynchronous service.
-
-## Enter initialization mode
-
-Use initialization mode when the user asks to initialize project memory, enable automatic project memory, install the repository memory protocol, set up automatic project memory, or initialize and enable project memory.
-
-1. Read and protect the existing root `AGENTS.md`, `README.md`, `docs/`, project rules, roadmap/status documents, experiment/result directories, code, Git history/state, and test evidence.
-2. Discover compatible existing project-memory documents and mappings before creating anything.
-3. Non-destructively create or adapt only missing logical roles:
+Use these logical roles:
 
 ```text
-docs/project-memory/CURRENT_STATUS.md
-docs/project-memory/NEXT_SESSION.md
-docs/project-memory/DECISIONS.md
-docs/project-memory/milestones/
-docs/project-memory/workstreams/
-docs/project-memory/archive/
-experiment_results/
+root AGENTS.md                 = durable instructions for later agents
+docs/project-memory/
+|-- CURRENT_STATUS.md         = concise project-level snapshot and navigation
+|-- DECISIONS.md              = confirmed decisions that constrain later work
+|-- milestones/               = bounded, verifiable project stages
+`-- workstreams/<milestone>/  = detailed records of meaningful project work
+experiment_results/<id>/      = experiment-specific materials chosen by the agent
 ```
 
-4. Initialize current status, active milestone/workstream, handoff, decisions, and experiment relationships only from verified code, Git history/diff, tests, artifacts, and authoritative existing documents.
-5. Mark unavailable facts `unknown`, `not recorded`, or `pending`; never guess.
-6. Create or update exactly one managed bootstrap block in the repository-root `AGENTS.md` using [document-templates.md](references/document-templates.md).
-7. Validate paths, cross-document references, block markers, and the absence of duplicate memory systems.
-8. Report created, adapted, preserved, and unresolved items.
+Do not create `NEXT_SESSION.md` by default. Recovery should flow from `CURRENT_STATUS.md` to the active milestone, relevant workstream, and related experiment directory.
 
-Make initialization idempotent. Repeating it must not create duplicate files, a second memory tree, a second result root, or another managed block.
+Do not create archive, progress, evaluation, run, raw-data, plot, or log directories unless the project actually needs them.
 
-## Manage the root AGENTS.md block
+## Initialize the repository
+
+Read [references/templates.md](references/templates.md) completely before initializing, refreshing, or restructuring a memory system.
+
+1. Read the entire root `AGENTS.md` when present.
+2. Inspect the repository's existing instructions, README, status or roadmap documents, documentation, experiment/result directories, code, tests, and available version-control state.
+3. Identify compatible existing documents before creating new ones. Adapt them when they already fulfill a logical role; do not create a parallel source of truth.
+4. Establish the project objective and current stage only from user direction and available project evidence. Mark missing facts `unknown` or ask the user when a wrong assumption would materially alter the structure.
+5. Create or adapt the smallest useful memory structure. Use the default paths only when the repository has no compatible convention.
+6. Separate the final project objective from milestones. A milestone must represent one bounded phase with its own completion conditions, such as algorithm optimization, full evaluation, or manuscript preparation.
+7. Create only the active milestone and immediately useful future milestones. Do not generate speculative detail merely to fill a roadmap.
+8. Create the current workstream only when meaningful project work already exists. Later agents may add multiple detailed workstream documents under the owning milestone.
+9. Create `experiment_results/` as a result root when formal experiments are part of the project. Do not prescribe the contents of individual experiment directories.
+10. Install or refresh exactly one managed project-memory block in the root `AGENTS.md` using the template in [references/templates.md](references/templates.md).
+11. Validate paths, links, milestone/workstream ownership, marker integrity, and the absence of duplicate memory systems.
+12. Report what was created, adapted, preserved, omitted, and left unresolved.
+
+## Model milestones correctly
+
+Treat the project objective as the final destination and milestones as stage gates toward it.
+
+A milestone should:
+
+- describe one coherent phase-level outcome;
+- contain a bounded set of major tasks;
+- have observable completion conditions;
+- own the workstream records produced during that phase.
+
+Split a milestone when it combines distinct lifecycle phases such as algorithm discovery, full evaluation, manuscript writing, deployment, or release. Do not use the final project objective verbatim as the first milestone outcome.
+
+## Model workstreams as detailed work records
+
+Store detailed, durable records under `workstreams/<milestone-id>/`. Allow multiple documents when separate pieces of work deserve independent retrieval.
+
+A workstream record may describe:
+
+- a plan or technical design;
+- an implementation or investigation;
+- an experiment design, execution, or analysis;
+- a meaningful project discussion and its consequences;
+- verified results, open hypotheses, failures, and next actions.
+
+Create or update a workstream because the work produced reusable project information, not merely because a conversation ended. Conversation end is a common time to perform this check. Ordinary explanations, metric definitions, generic algorithm questions, simple file inspection, and discussions without project consequences do not require a record.
+
+Prefer updating an existing record when the work continues the same coherent topic. Create a new document when the work forms a distinct task, experiment, investigation, design, or outcome. Do not impose a low document-count target and do not create empty conversation logs.
+
+## Keep experiment storage flexible
+
+Use one stable, unique directory for each formal experiment, normally:
+
+```text
+experiment_results/E<unique-id>_<short-name>/
+```
+
+Let the agent decide which files and subdirectories are useful for that experiment. Depending on the work, these may include a description, configuration, scripts, commands, environment details, raw or processed data, logs, tables, figures, failures, or reproduction notes. None is universally required.
+
+Require only that:
+
+- experiment IDs are not reused;
+- materials for one experiment remain discoverable together;
+- the related workstream links to the experiment directory and summarizes its project meaning;
+- claims distinguish observed results from interpretation or untested hypotheses;
+- the saved material is sufficient for the claims actually made.
+
+Do not make the project-memory documents a second copy of detailed experiment output.
+
+## Install durable behavior in AGENTS.md
+
+The managed block is the operational memory protocol for later agents. It must explain:
+
+- what each memory file and directory is for;
+- what to read before substantial work;
+- when to create or update a workstream;
+- how experiments relate to workstreams;
+- when project status, milestones, and decisions should change;
+- that a final response should report memory changes or explicitly report no change.
+
+Later agents should follow this block without needing to invoke this Skill again. Do not describe this as background, scheduled, asynchronous, or daemon behavior.
+
+## Preserve and migrate safely
 
 Use these exact markers:
 
@@ -53,113 +113,26 @@ Use these exact markers:
 <!-- project-memory-manager:end -->
 ```
 
-Apply this algorithm:
+- Preserve all user-authored `AGENTS.md` content outside the managed markers.
+- Add one block when none exists; replace only the marked block when exactly one valid pair exists.
+- Never append a duplicate block.
+- Stop and report unmatched, reversed, nested, or conflicting marker pairs instead of guessing.
+- Make repeated initialization idempotent.
+- Preserve compatible existing paths and naming conventions.
+- Do not delete or rename existing memory or experiment records merely to match the defaults.
+- If an existing `NEXT_SESSION.md` contains useful information, preserve it or consolidate its durable content into the active workstream with user authorization. Do not delete it automatically.
+- Do not invent completed work, decisions, milestones, or experiment results.
 
-1. Inspect the entire root `AGENTS.md` before editing.
-2. If the file does not exist, create it with only a minimal repository-instructions heading and the managed block.
-3. If neither marker exists, preserve all existing content and insert one block at an appropriate top-level location, normally after introductory repository instructions or at the end.
-4. If one well-formed marker pair exists, replace only the text between the markers. Preserve markers and every byte of user-authored content outside them as far as the editing mechanism allows.
-5. Never append a second block when one exists.
-6. If markers are unmatched, nested, or multiple conflicting blocks exist, do not guess. Preserve the file, report the conflict, and perform only a clearly safe repair within user authorization.
-7. After editing, confirm exactly one start marker, one end marker, correct ordering, and a block of no more than 40 lines unless repository-specific needs justify more.
+## Validate the result
 
-Keep the block pointer-like. Do not copy this Skill, reference documents, templates, project status, history, experiment results, or long explanations into `AGENTS.md`.
+After initialization or repair:
 
-## Protect existing project structure
+1. Re-read every file changed by the operation.
+2. Confirm exactly one valid managed marker pair.
+3. Confirm `CURRENT_STATUS.md` links to existing active records.
+4. Confirm each created workstream belongs to an existing milestone.
+5. Confirm referenced experiment paths exist or are explicitly planned.
+6. Confirm no fixed experiment schema or unnecessary empty directories were introduced.
+7. Confirm a later agent can recover the active context using only `AGENTS.md` and the installed memory files.
 
-1. Read repository instructions before changing files.
-2. Inspect `README.md`, `docs/`, `STATUS.md`, `ROADMAP.md`, `experiments/`, `results/`, `experiment_results/`, and overlapping structures.
-3. Adapt compatible existing documents and result directories instead of creating a second source of truth.
-4. Preserve important files when names or responsibilities conflict. Perform only a non-destructive mapping or authorized migration.
-5. Use `docs/project-memory/` and `experiment_results/` only as defaults when the repository has no established convention.
-
-Default logical layout:
-
-```text
-docs/project-memory/
-├── CURRENT_STATUS.md
-├── NEXT_SESSION.md
-├── DECISIONS.md
-├── milestones/
-├── workstreams/
-└── archive/
-
-experiment_results/
-└── E<unique-id>_<short-name>/
-    └── README.md
-```
-
-Never create one document per conversation or session.
-
-## Start later repository work automatically
-
-When the managed block is present, follow it for substantial work even when the user does not explicitly mention this Skill:
-
-1. Read `CURRENT_STATUS.md`.
-2. Read the active workstream file or its `OVERVIEW.md`.
-3. Read `NEXT_SESSION.md` when resuming unfinished work.
-4. Read only experiment READMEs relevant to the active task.
-5. Execute the requested task using code, Git diff, tests, and saved artifacts as evidence.
-6. Before the final response, run the memory-maintenance check below.
-7. Report what memory changed and why, or state that no memory update was warranted.
-
-Do not load every milestone, workstream, decision, experiment, raw log, or archive by default. Scan the whole experiment-results root only for new-ID allocation, unknown-experiment discovery, orphan/duplicate audit, project-wide inventory, or an explicit full-experiment request.
-
-Read [document-templates.md](references/document-templates.md) when initializing, installing the block, or restructuring documents. Read [maintenance-rules.md](references/maintenance-rules.md) before updating, auditing, compacting, or performing final maintenance. Read [experiment-protocol.md](references/experiment-protocol.md) when creating, running, resuming, linking, auditing, or storing an experiment.
-
-## Separate responsibilities
-
-- **`CURRENT_STATUS.md`**: project-level current snapshot and navigation.
-- **Milestone**: phase outcome, composition, risks, acceptance evidence, and final result.
-- **Active workstream**: current work package's detailed state, experimental meaning, verified progress, unresolved issues, and remaining work.
-- **Workstream progress document**: optional independently useful verified progress summary inside a complex workstream; name by outcome, not conversation.
-- **`NEXT_SESSION.md`**: single latest exact recovery breakpoint.
-- **`DECISIONS.md`**: confirmed important design or research decisions.
-- **`experiment_results/<id>/`**: sole source for experiment configuration, runs, data, logs, figures, findings, limitations, and reproducibility; its README is the authoritative entry point.
-
-## Decide whether to update
-
-**A conversation boundary is not a project-state boundary.** A conversation ending does not require any memory document to change.
-
-1. Inspect code, `git status`, relevant diff, tests, and experiment artifacts.
-2. Identify meaningful verified fact changes.
-3. Update the active workstream for substantive local progress or changed experimental meaning.
-4. Create a progress document only for independently useful verified progress in a complex workstream.
-5. Rewrite `NEXT_SESSION.md` only when the actual recovery breakpoint changed.
-6. Update `CURRENT_STATUS.md` only for project-level changes: main objective, active milestone/workstream, major blocker, next project action, major completion, or overall runnable/testable/deliverable state.
-7. Update the owning milestone only for material stage-level composition, risk, state, or acceptance changes.
-8. Update `DECISIONS.md` only after an important decision is confirmed.
-9. Update an experiment directory and README when actual experiment facts, artifacts, status, findings, inferences, limitations, or run state changed.
-10. Change no memory file when there is no meaningful verified state change.
-
-Never record plans, discussion, guesses, unsaved terminal observations, preliminary inferences, or unverified implementation as completed facts.
-
-## Perform the final maintenance check
-
-For tasks that changed code, tests, experiments, or project state, complete this before the final response:
-
-1. Inspect `git status` and the relevant staged/unstaged diff when Git is available.
-2. Inspect the exact tests, builds, checks, and experiment evidence relevant to the claims.
-3. Determine which meaningful verified facts changed.
-4. Update only the responsible project-memory records.
-5. Check referenced paths, experiment back-links, active state, and cross-document consistency.
-6. If no update is needed, leave memory files unchanged and report that decision.
-7. Then provide the user-facing final result, including memory files changed and why.
-
-For read-only inspection, explanation, brainstorming, or work with no actual state change, read only necessary context and do not mechanically maintain memory.
-
-## Choose workstream form
-
-Default to one Markdown file such as `workstreams/M02/T03_GAIN_UPDATE.md`. Upgrade only a genuinely complex workstream to `OVERVIEW.md`, outcome-based `progress/`, and optional `evaluation/`. Do not create one progress document per conversation or one workstream document per experiment.
-
-## Record experimental meaning
-
-Treat an Experiment as one research question and a Run as one execution. Keep complete evidence in one experiment directory. In the workstream record only the experiment path, verified findings, qualified preliminary inferences, follow-up hypotheses, impact, and next validation. One experiment may support multiple workstreams without duplication.
-
-## Audit and compact safely
-
-During relevant audits, check experiment READMEs, unique IDs, workstream links/back-links, orphan purpose, stale findings, active document agreement, marker integrity, and duplicate bootstrap blocks. Do not delete an orphan experiment or overwrite user documents as the default repair.
-
-Keep `CURRENT_STATUS.md` as a rewritten snapshot and `NEXT_SESSION.md` as one rewritten breakpoint. Move completed detail to milestone records, completed workstreams, meaningful progress documents, experiment directories, or `archive/`.
-
-After any memory operation, re-read changed files, confirm evidence and paths, confirm exactly one valid managed block, and report changed and intentionally unchanged records.
+Do not create session logs, installation guides, or auxiliary documentation for the Skill or the initialized repository.
