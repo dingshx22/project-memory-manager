@@ -23,6 +23,8 @@ experiment_results/<id>/      = experiment-specific materials chosen by the agen
 
 Keep the initial structure small. Recover active context by following `CURRENT_STATUS.md` to the active milestone, relevant workstream, and related experiment materials. Add other files and directories when the project's actual work requires them.
 
+Use stable identifiers for milestones (`M`), workstreams (`T`), decisions (`D`), and experiments (`E`). Before allocating an identifier, scan existing records of that type, choose the next known-unused value, and preserve assigned identifiers without renumbering or reuse.
+
 ## Initialize the repository
 
 Read [references/templates.md](references/templates.md) completely before initializing, refreshing, or restructuring a memory system.
@@ -34,11 +36,12 @@ Read [references/templates.md](references/templates.md) completely before initia
 5. Create or adapt the smallest useful memory structure. Use the default paths only when the repository has no compatible convention.
 6. Separate the final project objective from milestones. A milestone must represent one bounded phase with its own completion conditions, such as algorithm optimization, full evaluation, or manuscript preparation.
 7. Create only the active milestone and immediately useful future milestones. Do not generate speculative detail merely to fill a roadmap.
-8. Create the current workstream only when meaningful project work already exists. Later agents may add multiple detailed workstream documents under the owning milestone.
-9. Create `experiment_results/` as a result root when formal experiments are part of the project. Let each experiment's needs determine its directory contents.
-10. Install or refresh exactly one managed project-memory block in the root `AGENTS.md` using the template in [references/templates.md](references/templates.md).
-11. Validate paths, links, milestone/workstream ownership, marker integrity, and the absence of duplicate memory systems.
-12. Report what was created, adapted, preserved, omitted, and left unresolved.
+8. Scan existing milestone, workstream, decision, and experiment identifiers before assigning new ones.
+9. Create the current workstream only when meaningful project work already exists. Later agents may add multiple detailed workstream documents under the owning milestone.
+10. Create `experiment_results/` as a result root when formal experiments are part of the project. Let each experiment's needs determine its directory contents.
+11. Install or refresh exactly one managed project-memory block in the root `AGENTS.md` using the template in [references/templates.md](references/templates.md).
+12. Validate paths, links, identifier uniqueness, milestone/workstream ownership, marker integrity, and the absence of duplicate memory systems.
+13. Report what was created, adapted, preserved, omitted, and left unresolved.
 
 ## Model milestones correctly
 
@@ -129,8 +132,9 @@ After initialization or repair:
 2. Confirm exactly one valid managed marker pair.
 3. Confirm `CURRENT_STATUS.md` links to existing active records.
 4. Confirm each created workstream belongs to an existing milestone.
-5. Confirm referenced experiment paths exist or are explicitly planned.
-6. Confirm the installed structure matches current project needs without creating a duplicate source of truth.
-7. Confirm a later agent can recover the active context using only `AGENTS.md` and the installed memory files.
+5. Confirm milestone, workstream, decision, and experiment identifiers are unique and stable.
+6. Confirm referenced experiment paths exist or are explicitly planned.
+7. Confirm the installed structure matches current project needs without creating a duplicate source of truth.
+8. Confirm a later agent can recover the active context using only `AGENTS.md` and the installed memory files.
 
 Use workstreams for durable project knowledge rather than chronological chat transcripts or installation-process notes.
