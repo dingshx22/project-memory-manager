@@ -21,9 +21,7 @@ docs/project-memory/
 experiment_results/<id>/      = experiment-specific materials chosen by the agent
 ```
 
-Do not create `NEXT_SESSION.md` by default. Recovery should flow from `CURRENT_STATUS.md` to the active milestone, relevant workstream, and related experiment directory.
-
-Do not create archive, progress, evaluation, run, raw-data, plot, or log directories unless the project actually needs them.
+Keep the initial structure small. Recover active context by following `CURRENT_STATUS.md` to the active milestone, relevant workstream, and related experiment materials. Add other files and directories when the project's actual work requires them.
 
 ## Initialize the repository
 
@@ -37,7 +35,7 @@ Read [references/templates.md](references/templates.md) completely before initia
 6. Separate the final project objective from milestones. A milestone must represent one bounded phase with its own completion conditions, such as algorithm optimization, full evaluation, or manuscript preparation.
 7. Create only the active milestone and immediately useful future milestones. Do not generate speculative detail merely to fill a roadmap.
 8. Create the current workstream only when meaningful project work already exists. Later agents may add multiple detailed workstream documents under the owning milestone.
-9. Create `experiment_results/` as a result root when formal experiments are part of the project. Do not prescribe the contents of individual experiment directories.
+9. Create `experiment_results/` as a result root when formal experiments are part of the project. Let each experiment's needs determine its directory contents.
 10. Install or refresh exactly one managed project-memory block in the root `AGENTS.md` using the template in [references/templates.md](references/templates.md).
 11. Validate paths, links, milestone/workstream ownership, marker integrity, and the absence of duplicate memory systems.
 12. Report what was created, adapted, preserved, omitted, and left unresolved.
@@ -89,7 +87,7 @@ Require only that:
 - claims distinguish observed results from interpretation or untested hypotheses;
 - the saved material is sufficient for the claims actually made.
 
-Do not make the project-memory documents a second copy of detailed experiment output.
+Keep detailed experiment material in its experiment directory and summarize only its project meaning in project-memory documents.
 
 ## Install durable behavior in AGENTS.md
 
@@ -120,7 +118,7 @@ Use these exact markers:
 - Make repeated initialization idempotent.
 - Preserve compatible existing paths and naming conventions.
 - Do not delete or rename existing memory or experiment records merely to match the defaults.
-- If an existing `NEXT_SESSION.md` contains useful information, preserve it or consolidate its durable content into the active workstream with user authorization. Do not delete it automatically.
+- Preserve useful content in compatible existing memory files. Consolidate overlapping responsibilities only when the result is clear and authorized.
 - Do not invent completed work, decisions, milestones, or experiment results.
 
 ## Validate the result
@@ -132,7 +130,7 @@ After initialization or repair:
 3. Confirm `CURRENT_STATUS.md` links to existing active records.
 4. Confirm each created workstream belongs to an existing milestone.
 5. Confirm referenced experiment paths exist or are explicitly planned.
-6. Confirm no fixed experiment schema or unnecessary empty directories were introduced.
+6. Confirm the installed structure matches current project needs without creating a duplicate source of truth.
 7. Confirm a later agent can recover the active context using only `AGENTS.md` and the installed memory files.
 
-Do not create session logs, installation guides, or auxiliary documentation for the Skill or the initialized repository.
+Use workstreams for durable project knowledge rather than chronological chat transcripts or installation-process notes.

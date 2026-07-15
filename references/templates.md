@@ -33,7 +33,7 @@ experiment_results/
 `-- E002_<experiment-name>/
 ```
 
-Create only useful files and directories. Do not create `NEXT_SESSION.md`, empty future milestone folders, or prescribed experiment subdirectories by default.
+Treat this as a starting layout. Add files and directories when they have a clear role in the project's actual work.
 
 ## AGENTS.md managed block
 
@@ -81,7 +81,7 @@ This repository uses lightweight, file-based project memory. These instructions 
 - Update `CURRENT_STATUS.md` only when the project objective, active milestone, active work, major blocker, major result, or next project-level action changes.
 - Update a milestone when its phase-level tasks, state, risks, completion conditions, or result changes.
 - Update `DECISIONS.md` only for confirmed decisions that future agents should not silently reopen.
-- Keep active workstreams explicit about current state, remaining work, and next action so no separate session-handoff file is required.
+- Keep active workstreams explicit about current state, remaining work, and next action.
 - If no meaningful project information changed, leave project memory unchanged.
 - In the final response, report which memory files changed and why, or state that no memory update was warranted.
 <!-- project-memory-manager:end -->
@@ -226,7 +226,7 @@ Use one document for one coherent piece of meaningful work. Adapt the sections t
 - Next action: <one concrete next step>
 ```
 
-Detailed workstream records are encouraged when they preserve useful project context. Do not create a document for a conversation that produced no project consequence.
+Create detailed workstream records when they preserve useful project context produced by the work.
 
 ## Decision register
 
@@ -274,6 +274,6 @@ Confirm:
 - each workstream is owned by an existing milestone;
 - `CURRENT_STATUS.md` links to real active records;
 - experiment IDs are unique among discoverable experiments;
-- no fixed experiment contents or unnecessary empty folders were created;
+- the installed structure matches current project needs without duplicating an existing source of truth;
 - exactly one valid managed block exists in the root `AGENTS.md`;
 - repeated initialization would update the same structure rather than duplicate it.
