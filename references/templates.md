@@ -20,17 +20,13 @@ docs/project-memory/
 |-- CURRENT_STATUS.md
 |-- DECISIONS.md
 |-- milestones/
-|   |-- M01_<stage-name>.md
-|   `-- M02_<stage-name>.md
+|   `-- M01_<stage-name>.md
 `-- workstreams/
-    |-- M01/
-    |   |-- T001_<work-name>.md
-    |   `-- T002_<work-name>.md
-    `-- M02/
+    `-- M01/
+        `-- T001_<work-name>.md
 
 experiment_results/
-|-- E001_<experiment-name>/
-`-- E002_<experiment-name>/
+`-- E001_<experiment-name>/
 ```
 
 Treat this as a starting layout. Add files and directories when they have a clear role in the project's actual work.
@@ -63,6 +59,7 @@ This repository uses lightweight, file-based project memory. These instructions 
 ### Recording meaningful work
 
 - Before finishing a substantial task or conversation, check whether it produced reusable project information.
+- Before creating a milestone, workstream, decision, or experiment, scan existing records of that type and choose the next unused `M`, `T`, `D`, or `E` identifier. Keep assigned identifiers stable and never reuse them.
 - Create or update a workstream when the work produced a meaningful plan, design, implementation, investigation, experiment, analysis, result, failure, hypothesis, or change of direction.
 - Conversation end is a common time to record completed work, but conversation end alone is not a reason to create a document.
 - Do not record ordinary explanations, metric definitions, generic algorithm questions, simple file inspection, or discussion with no project consequence.
@@ -249,7 +246,7 @@ Keep unconfirmed alternatives, proposals, and hypotheses in their workstream unt
 
 ## Experiment relationship
 
-Do not impose a universal experiment README or folder schema. A workstream should provide a useful summary and link:
+Represent an experiment in its workstream with a useful summary and a link to the experiment materials:
 
 ```markdown
 ## Related experiment
@@ -273,7 +270,7 @@ Confirm:
 - each milestone is a bounded phase with completion conditions;
 - each workstream is owned by an existing milestone;
 - `CURRENT_STATUS.md` links to real active records;
-- experiment IDs are unique among discoverable experiments;
+- milestone, workstream, decision, and experiment identifiers are unique, stable, and allocated after scanning existing records;
 - the installed structure matches current project needs without duplicating an existing source of truth;
 - exactly one valid managed block exists in the root `AGENTS.md`;
 - repeated initialization would update the same structure rather than duplicate it.

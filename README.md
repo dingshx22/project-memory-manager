@@ -27,6 +27,10 @@ Skill 主要承担初始化、刷新或非破坏修复工作。完整的日常�
 
 不应把算法设计、全面评估和论文撰写全部塞进第一个 milestone。
 
+### 使用稳定编号
+
+milestone、workstream、decision 和 experiment 分别使用 `M`、`T`、`D`、`E` 编号。Agent 在创建新记录前会扫描已有同类编号，选择下一个未使用编号；已经分配的编号保持稳定，不重新排序或复用。
+
 ### 详细记录有意义的工作
 
 `workstreams/<milestone-id>/` 用于保存有项目价值的详细工作记录。一次计划、实现、调查、实验或分析形成独立成果时，可以新增一个文档。
@@ -65,15 +69,12 @@ experiment_results/E005_topology_aware_local_fm/
 │       ├── CURRENT_STATUS.md
 │       ├── DECISIONS.md
 │       ├── milestones/
-│       │   ├── M01_<stage-name>.md
-│       │   └── M02_<stage-name>.md
+│       │   └── M01_<stage-name>.md
 │       └── workstreams/
 │           └── M01/
-│               ├── T001_<work-name>.md
-│               └── T002_<work-name>.md
+│               └── T001_<work-name>.md
 └── experiment_results/
-    ├── E001_<experiment-name>/
-    └── E002_<experiment-name>/
+    └── E001_<experiment-name>/
 ```
 
 这个布局是一个起点。项目需要新的阶段、工作记录或实验材料时，Agent 可以继续扩展相应目录。工作恢复路径为：
